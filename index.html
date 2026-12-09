@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD. Jahid Hasan — Software Engineer</title>
+<meta name="claude:search" content="A dark, cinematic single-page developer portfolio in deep wine and cream with giant condensed headlines. Visitors scroll through a hero, education timeline, animated skill cloud with filters, project cards with detail popups, and experience and contact sections. Also known as a personal website or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="logo"><b>J</b><span class="mono" style="color:var(--cream)">MD. Jahid Hasan<br><span style="color:var(--muted)">Software Engineer</span></span></a>
+  <div class="navlinks">
+    <a href="#work">Selected Work</a>
+    <a href="#about">Profile</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="btn">Let's Connect ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="hero-title">
+    <span class="pre reveal">SOFTWARE</span>
+    <span class="big reveal">ENGINEER</span>
+  </div>
+
+  <div class="portrait" id="portrait"><img src="assets/photo.webp" alt="MD. Jahid Hasan"></div>
+
+  <div class="hero-name">
+    <span class="first">MD. JAHID</span>
+    <span class="last">Hasan</span>
+    <div class="mono role">Software Engineer &nbsp;/&nbsp; Problem Solver</div>
+  </div>
+
+  <div class="side l reveal">
+    <div class="mono">A different kind<br>of engineering</div>
+    <h3>IDEAS<br><i>MADE</i><br>REAL<span style="color:var(--red)">.</span></h3>
+    <div class="mono" style="margin-top:18px">Engineering with intention<br><span style="color:var(--red)">Dhaka, Bangladesh</span></div>
+  </div>
+  <div class="side r reveal">
+    <div class="mono">Currently writing<br>my next chapter</div>
+    <div class="item"><i></i><div><b>Software Engineer Intern</b><span class="mono">Divine IT Limited</span></div></div>
+    <div class="item"><i></i><div><b>CSE Student</b><span class="mono">IUBAT</span></div></div>
+  </div>
+
+  <div class="hero-bottom">
+    <span class="mono"><span class="dot"></span>&nbsp; 01 / Introduction</span>
+    <div class="c">
+      <a href="#work" class="mono hide-m">Explore selected work ↗</a>
+      <a href="#contact" class="btn red">Hire me ↗</a>
+    </div>
+    <span class="mono hide-m">The story continues ↓</span>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><div class="mono tag">02 / Beyond the title</div>
+      <h2>THE PATH <span class="serif" style="display:inline;color:var(--muted)">so far.</span></h2></div>
+      <span class="mono">The person behind the work · 2026</span>
+    </div>
+    <div class="about-grid">
+      <div class="timeline">
+        <div class="tl reveal"><span class="mono">University</span><h4>IUBAT</h4><p>International University of Business Agriculture and Technology</p></div>
+        <div class="tl reveal"><span class="mono">College</span><h4>Bangladesh Navy College</h4><p>Dhaka</p></div>
+        <div class="tl reveal"><span class="mono">School</span><h4>Pogaldigha (SESDP) Model High School</h4><p>Secondary School</p></div>
+      </div>
+      <div class="about-text reveal">
+        <p>I'm <em>MD. Jahid Hasan</em> — a software engineer who turns ideas into thoughtful, working products.</p>
+        <p style="font-size:18px;color:var(--muted)">At <b style="color:var(--cream)">Divine IT Limited</b>, I work as a Software Engineer Intern. I build web applications with Python &amp; Django and ASP.NET Core, mobile apps with Flutter, and design databases in MySQL, PostgreSQL and SQLite.</p>
+        <blockquote>Real engineering is equal parts <em style="color:var(--red)">curiosity</em>, craft, and the willingness to keep learning.<div class="mono" style="margin-top:12px">The mindset / In progress</div></blockquote>
+        <a href="#work" class="mono">Explore the work →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="skills">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><div class="mono tag">03 / Engineering &amp; Expertise</div>
+      <h2>CAPABILITIES<span class="serif">in motion.</span></h2></div>
+      <div><div class="count" id="skillCount">0</div><div class="mono">Skills · Always in motion</div>
+      <p style="margin-top:12px">Ideas become products through the tools behind them. Filter the stream and watch it rearrange.</p></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="stage reveal" id="stage"><div class="code" id="code"></div></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="ghost" aria-hidden="true">ARCHIVE — CRAFTED — IDEAS<br>ENGINEERED — DESIGN</div>
+  <div class="wrap" style="position:relative">
+    <div class="shead reveal">
+      <div><div class="mono tag">04 / Selected Projects</div>
+      <h2>THE WORK<span class="serif">curated archive.</span></h2></div>
+      <div><div class="count" id="projCount">0</div><div class="mono">Projects</div></div>
+    </div>
+    <div class="notice mono reveal"><span style="color:var(--red)">● Demo visuals only</span> — project covers are conceptual mockups for presentation.</div>
+    <div class="filters" id="pfilters"></div>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="mbox" style="position:relative">
+    <button class="btn close" onclick="closeModal()">✕ Close</button>
+    <div class="l" id="mShot"></div>
+    <div class="r">
+      <div class="mono" id="mNo"></div>
+      <h3 id="mTitle"></h3>
+      <div class="serif" style="font-size:20px;color:var(--muted)" id="mSub"></div>
+      <p style="font-size:14px;line-height:1.6;margin:18px 0;color:var(--muted)" id="mDesc"></p>
+      <div class="mono">Key capabilities</div><ul id="mFeat"></ul>
+      <div class="mono">Engineering stack</div><div class="stack" id="mStack"></div>
+      <a href="#" id="mRepo" class="btn red" target="_blank" rel="noopener">Explore source repository ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="exp" id="experience">
+  <div class="exp-stage" id="expStage">
+    <div class="exp-bg" id="expBg"></div>
+    <div class="wrap" style="width:100%">
+      <div class="exp-inner">
+        <div id="expText"></div>
+        <div class="exp-tabs" id="expTabs"></div>
+      </div>
+    </div>
+    <div class="exp-nav"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center">
+      <span class="mono"><a href="#" onclick="expGo(-1);return false">← Prev</a> &nbsp; <span id="expIdx">01/03</span> &nbsp; <a href="#" onclick="expGo(1);return false">Next →</a></span>
+      <div class="bars" id="bars"></div>
+      <span class="mono">The experience continues</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="mono tag">Got a project in mind?</div>
+      <h2>LET'S<span class="serif">make it</span>REAL<span class="sq"></span></h2>
+      <p style="max-width:380px;color:var(--muted);line-height:1.7;margin:24px 0">From a striking website to a complex software system, I love turning ambitious ideas into work that <span class="serif" style="color:var(--cream);font-size:18px">actually ships.</span> Tell me what you're building.</p>
+      <a href="mailto:jahidshan770@gmail.com" class="btn red">Let's talk ↗</a>
+    </div>
+    <div class="links reveal">
+      <div class="mono" style="display:flex;justify-content:space-between"><span>All lines are open</span><span id="chCount">04 channels</span></div>
+      <h3 style="margin-top:20px">FIND ME <span class="serif">anywhere.</span></h3>
+      <div class="email" onclick="copyMail(this)"><div><div class="mono">Primary channel</div><b style="font-size:15px">jahidshan770@gmail.com</b></div><span class="mono" id="copyTxt">Copy</span></div>
+      <a class="ln" id="l-linkedin" href="#" target="_blank" rel="noopener"><div><span class="mono">01</span> &nbsp;<b>LINKEDIN</b></div><span class="mono">Work &amp; career ↗</span></a>
+      <a class="ln" id="l-github" href="#" target="_blank" rel="noopener"><div><span class="mono">02</span> &nbsp;<b>GITHUB</b></div><span class="mono">Code &amp; projects ↗</span></a>
+      <a class="ln" id="l-facebook" href="#" target="_blank" rel="noopener"><div><span class="mono">03</span> &nbsp;<b>FACEBOOK</b></div><span class="mono">Connect ↗</span></a>
+      <a class="ln" id="l-whatsapp" href="#" target="_blank" rel="noopener"><div><span class="mono">04</span> &nbsp;<b>WHATSAPP</b></div><span class="mono">Quick chat ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div id="mq"></div></div>
+<footer>
+  <div class="logo"><b>J</b><span class="mono" style="color:var(--cream)">MD. Jahid Hasan<br><span style="color:var(--muted)">Engineering with intention</span></span></div>
+  <span class="mono">© 2026 · Made with purpose · Dhaka, Bangladesh</span>
+  <a href="#top" class="mono">Back to the beginning ↑</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
