@@ -61,7 +61,7 @@ nav.solid{background:rgba(18,7,10,.8);backdrop-filter:blur(12px);border-bottom:1
 .hero-name .role{margin-top:12px}
 .side{position:absolute;z-index:3}
 .side.l{left:clamp(18px,4vw,48px);top:30%}
-.side.r{right:clamp(18px,4vw,48px);top:73%;text-align:left;max-width:180px}
+.side.r{right:clamp(18px,4vw,48px);bottom:82px;text-align:left;max-width:180px}
 .side h3{font-family:var(--display);font-size:clamp(28px,3.2vw,46px);line-height:.95;font-weight:400;margin-top:10px}
 .side h3 i{font-family:var(--serif);font-weight:400}
 .side .item{display:flex;gap:8px;margin-top:14px;align-items:flex-start}
@@ -243,7 +243,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:24p
   <div class="side l reveal">
     <div class="mono">A different kind<br>of engineering</div>
     <h3>IDEAS<br><i>MADE</i><br>REAL<span style="color:var(--red)">.</span></h3>
-    <div class="mono" style="margin-top:18px">Engineering with intention<br><span style="color:var(--red)">Dhaka, Bangladesh</span></div>
+    <div class="mono loc" style="margin-top:18px">Engineering with intention<br><span style="color:var(--red)">Dhaka, Bangladesh</span></div>
   </div>
   <div class="side r reveal">
     <div class="mono">Currently writing<br>my next chapter</div>
@@ -407,7 +407,12 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>60));
 function fitHero(){const h=$('.hero'),t=$('.hero-title'),p=$('#portrait');const hb=h.getBoundingClientRect();
   const tb=t.getBoundingClientRect().bottom-hb.top;const bottom=parseFloat(getComputedStyle(p).bottom);
-  p.style.height=Math.max(200,hb.height-bottom-tb-6)+'px'}
+  p.style.height=Math.max(200,hb.height-bottom-tb-6)+'px';
+  const sl=document.querySelector('.side.l'),nm=document.querySelector('.hero-name'),loc=sl&&sl.querySelector('.loc');
+  if(sl&&getComputedStyle(sl).display!=='none'){sl.style.top='';if(loc)loc.style.display='';
+    const gap=()=>nm.getBoundingClientRect().top-sl.getBoundingClientRect().bottom;
+    if(gap()<20){const want=nm.getBoundingClientRect().top-hb.top-sl.offsetHeight-24;sl.style.top=Math.max(84,want)+'px';
+      if(gap()<20&&loc){loc.style.display='none';sl.style.top=Math.max(84,nm.getBoundingClientRect().top-hb.top-sl.offsetHeight-24)+'px'}}}}
 fitHero();addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(fitHero);
 
 function countUp(el,n){let i=0;const t=setInterval(()=>{el.textContent=String(++i).padStart(2,'0');if(i>=n)clearInterval(t)},40)}
