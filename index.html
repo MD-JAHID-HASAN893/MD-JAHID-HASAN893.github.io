@@ -409,11 +409,12 @@ function fitHero(){const h=$('.hero'),t=$('.hero-title'),p=$('#portrait');const 
   const tb=t.getBoundingClientRect().bottom-hb.top;const bottom=parseFloat(getComputedStyle(p).bottom);
   p.style.height=Math.max(200,hb.height-bottom-tb-6)+'px';
   const sl=document.querySelector('.side.l'),nm=document.querySelector('.hero-name'),loc=sl&&sl.querySelector('.loc');
-  if(sl&&getComputedStyle(sl).display!=='none'){sl.style.top='';if(loc)loc.style.display='';
+  if(sl&&getComputedStyle(sl).display!=='none'){sl.style.top='';sl.style.visibility='';if(loc)loc.style.display='';
     const gap=()=>nm.getBoundingClientRect().top-sl.getBoundingClientRect().bottom;
     if(gap()<20){const want=nm.getBoundingClientRect().top-hb.top-sl.offsetHeight-24;sl.style.top=Math.max(84,want)+'px';
-      if(gap()<20&&loc){loc.style.display='none';sl.style.top=Math.max(84,nm.getBoundingClientRect().top-hb.top-sl.offsetHeight-24)+'px'}}}}
-fitHero();addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(fitHero);
+      if(gap()<20&&loc){loc.style.display='none';sl.style.top=Math.max(84,nm.getBoundingClientRect().top-hb.top-sl.offsetHeight-24)+'px'}
+      if(gap()<10)sl.style.visibility='hidden'}}}
+fitHero();setTimeout(fitHero,1300);addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(fitHero);
 
 function countUp(el,n){let i=0;const t=setInterval(()=>{el.textContent=String(++i).padStart(2,'0');if(i>=n)clearInterval(t)},40)}
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target,SKILLS.length);o.unobserve(e.target)}})).observe($('#skillCount'));
