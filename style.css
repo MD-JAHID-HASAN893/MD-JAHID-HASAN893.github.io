@@ -24,7 +24,9 @@ nav.solid{background:rgba(18,7,10,.8);backdrop-filter:blur(12px);border-bottom:1
 .logo{display:flex;align-items:center;gap:10px}
 .logo b{font-family:var(--serif);font-size:24px;font-style:italic;font-weight:400}
 .navlinks{display:flex;gap:28px;align-items:center}
-.navlinks a{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.navlinks a{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.04em;color:rgba(239,227,207,.85);transition:color .3s}
+.navlinks a.btn{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:none;border-color:rgba(239,227,207,.35);padding:10px 18px}
+.navlinks a.btn:hover{background:var(--cream);color:var(--bg)}
 .navlinks a:hover{color:var(--cream)}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--line);transition:all .3s;cursor:pointer;background:none;color:var(--cream)}
 .btn:hover{border-color:var(--cream)}
@@ -51,7 +53,7 @@ nav.solid{background:rgba(18,7,10,.8);backdrop-filter:blur(12px);border-bottom:1
 .hero-name .role{margin-top:12px}
 .side{position:absolute;z-index:3}
 .side.l{left:clamp(18px,4vw,48px);top:30%}
-.side.r{right:clamp(18px,4vw,48px);top:73%;text-align:left;max-width:180px}
+.side.r{right:clamp(18px,4vw,48px);bottom:82px;text-align:left;max-width:180px}
 .side h3{font-family:var(--display);font-size:clamp(28px,3.2vw,46px);line-height:.95;font-weight:400;margin-top:10px}
 .side h3 i{font-family:var(--serif);font-weight:400}
 .side .item{display:flex;gap:8px;margin-top:14px;align-items:flex-start}
@@ -198,3 +200,5 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:24p
   .exp-tab b{font-size:16px}
   .hero-bottom .hide-m{display:none}
 }
+
+@media (max-width:600px){.stage{height:620px}.exp-stage{min-height:auto}.exp-inner{padding-top:70px;padding-bottom:90px}}

@@ -28,8 +28,14 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>60));
 function fitHero(){const h=$('.hero'),t=$('.hero-title'),p=$('#portrait');const hb=h.getBoundingClientRect();
   const tb=t.getBoundingClientRect().bottom-hb.top;const bottom=parseFloat(getComputedStyle(p).bottom);
-  p.style.height=Math.max(200,hb.height-bottom-tb-6)+'px'}
-fitHero();addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(fitHero);
+  p.style.height=Math.max(200,hb.height-bottom-tb-6)+'px';
+  const sl=document.querySelector('.side.l'),nm=document.querySelector('.hero-name'),loc=sl&&sl.querySelector('.loc');
+  if(sl&&getComputedStyle(sl).display!=='none'){sl.style.top='';sl.style.visibility='';if(loc)loc.style.display='';
+    const gap=()=>nm.getBoundingClientRect().top-sl.getBoundingClientRect().bottom;
+    if(gap()<20){const want=nm.getBoundingClientRect().top-hb.top-sl.offsetHeight-24;sl.style.top=Math.max(84,want)+'px';
+      if(gap()<20&&loc){loc.style.display='none';sl.style.top=Math.max(84,nm.getBoundingClientRect().top-hb.top-sl.offsetHeight-24)+'px'}
+      if(gap()<10)sl.style.visibility='hidden'}}}
+fitHero();setTimeout(fitHero,1300);addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(fitHero);
 
 function countUp(el,n){let i=0;const t=setInterval(()=>{el.textContent=String(++i).padStart(2,'0');if(i>=n)clearInterval(t)},40)}
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target,SKILLS.length);o.unobserve(e.target)}})).observe($('#skillCount'));
@@ -39,7 +45,7 @@ const stage=$('#stage');
 $('#code').textContent=Array.from({length:40},(_,i)=>`const build_${i} = await ship(idea, { craft: true, curiosity: ∞ });   // ${i%3?'iterate':'refine'}`).join('\n');
 const cats=['all',...new Set(SKILLS.map(s=>s[1]))];
 const els=SKILLS.map(([n,c],i)=>{const e=document.createElement('div');e.className='skill';e.textContent=n.toUpperCase();e.dataset.c=c;
-  e.style.fontSize=(18+((i*37)%4)*7)+'px';stage.appendChild(e);return e});
+  e.dataset.s=i;e.style.fontSize=(innerWidth<600?13+((i*37)%4)*4:18+((i*37)%4)*7)+'px';stage.appendChild(e);return e});
 function layout(){const W=stage.clientWidth,H=stage.clientHeight,vis=els.filter(e=>!e.classList.contains('off')),n=vis.length;
   const cols=Math.max(2,Math.round(Math.sqrt(n*W/H*.55))),rows=Math.ceil(n/cols),cw=W/cols,rh=H/rows;
   const order=[...Array(cols*rows).keys()].sort(()=>Math.random()-.5);

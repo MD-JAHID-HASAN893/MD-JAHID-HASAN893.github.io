@@ -1,15 +1,21 @@
 # MD. Jahid Hasan — Portfolio
 
-Personal portfolio website built with HTML, CSS and JavaScript.
+Live: https://md-jahid-hasan893.github.io
+
+Personal portfolio website built with **HTML, CSS and JavaScript**.
 
 ## Files
-- `index.html` — page structure
-- `style.css` — design, colors, layout, animations
-- `script.js` — skills, projects, experience and links data + interactions
-- `assets/photo.webp` — profile photo
+- `index.html` — page structure (HTML) and profile photo
+- `style.css` — design, colors, layout, animations (CSS)
+- `script.js` — skills, projects, experience, links and interactions (JavaScript)
 
 ## Edit content
-Open `script.js` and edit `SKILLS`, `PROJECTS`, `EXP` and `LINKS` at the top.
+Open `script.js` and edit at the top:
+- `SKILLS` — skills list
+- `PROJECTS` — projects (title, description, features, stack, GitHub link)
+- `EXP` — experience
+- `LINKS` — LinkedIn, GitHub, Facebook
 
-## Run locally
-Open `index.html` in a browser, or use the VS Code **Live Server** extension.
+## Update the live site
+Upload the changed file(s) to the GitHub repository and commit.
+The site updates automatically in 1–2 minutes.
