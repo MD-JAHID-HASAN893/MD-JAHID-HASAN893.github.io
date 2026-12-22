@@ -7,7 +7,14 @@ Personal portfolio website built with **HTML, CSS and JavaScript**.
 ## Files
 - `index.html` — page structure (HTML) and profile photo
 - `style.css` — design, colors, layout, animations (CSS)
+- `so-1.webp` … `so-4.webp`, `gm-1.webp` … `gm-4.webp` — real screenshots of Smart Office and GreenMind AI
+- `Md_Jahid_Hasan_CV.pdf` — CV for the Download CV button
 - `script.js` — skills, projects, experience, links and interactions (JavaScript)
+
+## Live GitHub data
+Project languages, live demo links and "last updated" are loaded automatically
+from the public GitHub API when the page opens, so they stay in sync with the repositories.
+If GitHub can't be reached, the values written in `script.js` are shown instead.
 
 ## Edit content
 Open `script.js` and edit at the top:

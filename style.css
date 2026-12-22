@@ -104,7 +104,7 @@ blockquote{border:1px solid var(--line);border-left:2px solid var(--red);padding
 .work{background:var(--bg);overflow:hidden}
 .ghost{position:absolute;inset:0;font-family:var(--display);font-size:clamp(120px,20vw,280px);line-height:.85;color:rgba(239,227,207,.035);white-space:nowrap;pointer-events:none;overflow:hidden}
 .notice{border:1px solid var(--red2);background:rgba(209,58,72,.06);padding:12px 16px;margin-bottom:24px}
-.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;position:relative}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;position:relative}
 .proj{border:1px solid var(--line);background:linear-gradient(160deg,#25101a,#140a0e);cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s;overflow:hidden}
 .proj:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--red)}
 .proj .shot{height:190px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -202,3 +202,67 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:24p
 }
 
 @media (max-width:600px){.stage{height:620px}.exp-stage{min-height:auto}.exp-inner{padding-top:70px;padding-bottom:90px}}
+
+/* GitHub languages */
+.langbar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:16px;background:rgba(239,227,207,.08)}
+.langbar i{display:block;height:100%}
+.langlist{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-size:12px;color:var(--cream)}
+.langlist span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.langlist b{width:8px;height:8px;border-radius:50%;display:inline-block}
+.langlist em{font-style:normal;color:var(--muted)}
+.lang-empty{font-size:12px;color:var(--muted);margin-top:8px}
+.mlang{margin:2px 0 24px}.mlang .langbar{margin-top:10px}
+.cardmeta{display:flex;gap:12px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#7fe0a8}
+.live b{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.mbtns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* real app screenshots */
+.phones{position:absolute;inset:12px;display:flex;gap:10px;justify-content:center;align-items:flex-start;overflow:hidden}
+.phones img{height:calc(100% + 40px);width:auto;max-width:31%;object-fit:cover;object-position:top;border-radius:12px;border:1px solid rgba(239,227,207,.15);box-shadow:0 10px 30px rgba(0,0,0,.5);background:#0d0608}
+.mbox .l .phones{inset:20px;flex-wrap:wrap;align-content:center;gap:12px}
+.mbox .l .phones img{height:auto;max-height:46%;width:auto;max-width:46%;aspect-ratio:780/1688;object-fit:cover}
+@media (max-width:900px){.mbox .l{min-height:280px}.mbox .l .phones{flex-wrap:nowrap;align-items:center}.mbox .l .phones img{max-height:none;max-width:23%;width:23%}}
+
+/* education GPA + research */
+.tl .gpa{margin-top:6px;color:var(--cream);font-size:13px}.tl .gpa b{color:var(--red);font-weight:600}
+.research{background:linear-gradient(var(--bg),#1d0911 50%,var(--bg))}
+.rgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.rcard{border:1px solid var(--line);border-left:2px solid var(--red);padding:28px;background:rgba(209,58,72,.05)}
+.rcard h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1;margin:12px 0 14px}
+.rcard p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:18px}
+.alist{border-top:1px solid var(--line)}
+.ach{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.ach:hover{padding-left:8px}
+.ach .mono{color:var(--red);padding-top:3px}
+.ach b{font-family:var(--sans);font-weight:600;font-size:15px;display:block}
+.ach p{font-size:13px;color:var(--muted);margin-top:3px}
+@media (max-width:900px){.rgrid{grid-template-columns:1fr}.ach{grid-template-columns:78px 1fr}}
+.navlinks a.btn.cvnav{background:var(--red);border-color:var(--red);color:var(--cream)}
+.navlinks a.btn.cvnav:hover{background:var(--cream);color:var(--bg)}
+@media (max-width:900px){.navlinks{gap:8px}.navlinks a.btn{padding:9px 12px;font-size:12px}}
+
+/* CV viewer */
+.cvview{position:fixed;inset:0;z-index:90;background:rgba(10,4,6,.94);backdrop-filter:blur(8px);display:none;flex-direction:column}
+.cvview.open{display:flex;animation:fade .35s}
+.cvbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px clamp(14px,3vw,40px);border-bottom:1px solid var(--line)}
+.cvbar b{display:block;font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.02em;margin-top:2px}
+.cvbtns{display:flex;gap:8px}
+.cvpages{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 12px 60px}
+.cvpages canvas{background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);border-radius:4px;max-width:100%}
+.cvload{margin:auto;text-align:center;color:var(--muted)}.cvload p{margin-bottom:14px}
+
+/* real web screenshots */
+.webshot{position:absolute;inset:0}
+.webshot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .webshot img{transform:scale(1.04)}
+.real{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,4,6,.8);color:var(--cream);padding:4px 8px;border:1px solid rgba(239,227,207,.2)}
+.gallery{position:absolute;inset:16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.gmain{position:relative;flex:none;aspect-ratio:16/10;border:1px solid var(--line);background:#0d0608;overflow:hidden}
+.gmain img{width:100%;height:100%;object-fit:contain;object-position:top;display:block}
+.gcap{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:rgba(10,4,6,.85);padding:5px 9px;color:var(--cream)}
+.gthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gthumbs button{padding:0;border:1px solid var(--line);background:none;cursor:pointer;aspect-ratio:16/10;overflow:hidden;opacity:.55;transition:opacity .3s,border-color .3s}
+.gthumbs button.on,.gthumbs button:hover{opacity:1;border-color:var(--red)}
+.gthumbs img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+@media (max-width:900px){.mbox .l:has(.gallery){min-height:calc((100vw - 72px)*.625 + 90px)}}

@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MD. Jahid Hasan — Software Engineer</title>
-<meta name="claude:search" content="A dark, cinematic single-page developer portfolio in deep wine and cream with giant condensed headlines. Visitors scroll through a hero, education timeline, animated skill cloud with filters, project cards with detail popups, and experience and contact sections. Also known as a personal website or resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -17,6 +16,8 @@
     <a href="#work">Selected Work</a>
     <a href="#about">Profile</a>
     <a href="#experience">Experience</a>
+    <a href="#research">Research</a>
+    <a href="Md_Jahid_Hasan_CV.pdf" class="btn cvnav" onclick="openCV();return false">CV</a>
     <a href="#contact" class="btn">Let's Connect ↗</a>
   </div>
 </nav>
@@ -45,13 +46,14 @@
   <div class="side r reveal">
     <div class="mono">Currently writing<br>my next chapter</div>
     <div class="item"><i></i><div><b>Software Engineer Intern</b><span class="mono">Divine IT Limited</span></div></div>
-    <div class="item"><i></i><div><b>CSE Student</b><span class="mono">IUBAT</span></div></div>
+    <div class="item"><i></i><div><b>Final-year CSE Student</b><span class="mono">IUBAT · CGPA 3.54</span></div></div>
   </div>
 
   <div class="hero-bottom">
     <span class="mono"><span class="dot"></span>&nbsp; 01 / Introduction</span>
     <div class="c">
       <a href="#work" class="mono hide-m">Explore selected work ↗</a>
+      <a href="Md_Jahid_Hasan_CV.pdf" class="btn" onclick="openCV();return false">View CV ↗</a>
       <a href="#contact" class="btn red">Hire me ↗</a>
     </div>
     <span class="mono hide-m">The story continues ↓</span>
@@ -68,13 +70,13 @@
     </div>
     <div class="about-grid">
       <div class="timeline">
-        <div class="tl reveal"><span class="mono">University</span><h4>IUBAT</h4><p>International University of Business Agriculture and Technology</p></div>
-        <div class="tl reveal"><span class="mono">College</span><h4>Bangladesh Navy College</h4><p>Dhaka</p></div>
-        <div class="tl reveal"><span class="mono">School</span><h4>Pogaldigha (SESDP) Model High School</h4><p>Secondary School</p></div>
+        <div class="tl reveal"><span class="mono">B.Sc. in CSE · Expected Jan 2027</span><h4>IUBAT</h4><p>International University of Business Agriculture and Technology</p><p class="gpa">Current CGPA <b>3.54</b> / 4.00</p></div>
+        <div class="tl reveal"><span class="mono">HSC, Science · 2018 – 2020</span><h4>Bangladesh Navy College</h4><p>Dhaka Cantonment</p><p class="gpa">GPA <b>5.00</b> / 5.00</p></div>
+        <div class="tl reveal"><span class="mono">SSC, Science · 2016 – 2018</span><h4>Pogaldigha (SESDP) Model High School</h4><p class="gpa">GPA <b>5.00</b> / 5.00</p></div>
       </div>
       <div class="about-text reveal">
-        <p>I'm <em>MD. Jahid Hasan</em> — a software engineer who turns ideas into thoughtful, working products.</p>
-        <p style="font-size:18px;color:var(--muted)">At <b style="color:var(--cream)">Divine IT Limited</b>, I work as a Software Engineer Intern. I build web applications with Python &amp; Django and ASP.NET Core, mobile apps with Flutter, and design databases in MySQL, PostgreSQL and SQLite.</p>
+        <p>I'm <em>MD. Jahid Hasan</em> — a final-year CSE student and software engineer who turns ideas into thoughtful, working products.</p>
+        <p style="font-size:18px;color:var(--muted)">I work across the full stack with <b style="color:var(--cream)">Django, React and REST APIs</b>, build Android apps with Java, and add AI features with Google Gemini. I have a solid foundation in OOP, data structures, algorithms and MVC, and I'm active in programming contests and robotics competitions. Most recently I was a Software Engineer Intern at <b style="color:var(--cream)">Divine IT Limited</b>.</p>
         <blockquote>Real engineering is equal parts <em style="color:var(--red)">curiosity</em>, craft, and the willingness to keep learning.<div class="mono" style="margin-top:12px">The mindset / In progress</div></blockquote>
         <a href="#work" class="mono">Explore the work →</a>
       </div>
@@ -105,11 +107,19 @@
       <h2>THE WORK<span class="serif">curated archive.</span></h2></div>
       <div><div class="count" id="projCount">0</div><div class="mono">Projects</div></div>
     </div>
-    <div class="notice mono reveal"><span style="color:var(--red)">● Demo visuals only</span> — project covers are conceptual mockups for presentation.</div>
+    <div class="notice mono reveal"><span style="color:var(--red)">● Note</span> — all screenshots are real, taken from the running projects with demo data.</div>
     <div class="filters" id="pfilters"></div>
     <div class="projects" id="projects"></div>
   </div>
 </section>
+
+<div class="cvview" id="cvView" role="dialog" aria-label="CV">
+  <div class="cvbar">
+    <div><span class="mono">Curriculum Vitae</span><b>MD. JAHID HASAN</b></div>
+    <div class="cvbtns"><a class="btn red" href="Md_Jahid_Hasan_CV.pdf" download>Download PDF ↓</a><button class="btn" onclick="closeCV()">✕ Close</button></div>
+  </div>
+  <div class="cvpages" id="cvPages"><div class="cvload mono">Loading CV…</div></div>
+</div>
 
 <div class="modal" id="modal">
   <div class="mbox" style="position:relative">
@@ -122,7 +132,8 @@
       <p style="font-size:14px;line-height:1.6;margin:18px 0;color:var(--muted)" id="mDesc"></p>
       <div class="mono">Key capabilities</div><ul id="mFeat"></ul>
       <div class="mono">Engineering stack</div><div class="stack" id="mStack"></div>
-      <a href="#" id="mRepo" class="btn red" target="_blank" rel="noopener">Explore source repository ↗</a>
+      <div class="mono" style="display:flex;justify-content:space-between;gap:10px"><span>Languages</span><span id="mGh" style="color:var(--red)"></span></div><div id="mLang" class="mlang"></div>
+      <div class="mbtns"><a href="#" id="mLive" class="btn red" target="_blank" rel="noopener">Live demo ↗</a><a href="#" id="mApk" class="btn" target="_blank" rel="noopener">Download APK ↓</a><a href="#" id="mRepo" class="btn" target="_blank" rel="noopener">Source code on GitHub ↗</a></div>
     </div>
   </div>
 </div>
@@ -145,6 +156,26 @@
   </div>
 </section>
 
+<!-- RESEARCH & ACHIEVEMENTS -->
+<section class="research" id="research">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><div class="mono tag">06 / Research &amp; Achievements</div>
+      <h2>BEYOND<span class="serif">the code.</span></h2></div>
+      <p>Academic research, competitions, trainings and the events that keep me learning.</p>
+    </div>
+    <div class="rgrid">
+      <div class="rcard reveal">
+        <div class="mono">Academic research</div>
+        <h3>Skin Cancer Detection Using Hybrid Deep Learning</h3>
+        <p>Developed and evaluated a hybrid deep learning model combining Vision Transformers (ViT), ResNet and EfficientNet for skin cancer detection and classification — covering model implementation, hyperparameter tuning, evaluation and comparative performance analysis.</p>
+        <div class="stack"><span>Vision Transformer</span><span>ResNet</span><span>EfficientNet</span><span>Deep Learning</span></div>
+      </div>
+      <div class="alist reveal" id="achList"></div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap contact-grid">
@@ -152,7 +183,7 @@
       <div class="mono tag">Got a project in mind?</div>
       <h2>LET'S<span class="serif">make it</span>REAL<span class="sq"></span></h2>
       <p style="max-width:380px;color:var(--muted);line-height:1.7;margin:24px 0">From a striking website to a complex software system, I love turning ambitious ideas into work that <span class="serif" style="color:var(--cream);font-size:18px">actually ships.</span> Tell me what you're building.</p>
-      <a href="mailto:jahidshan770@gmail.com" class="btn red">Let's talk ↗</a>
+      <a href="mailto:jahidshan770@gmail.com" class="btn red">Let's talk ↗</a> <a href="Md_Jahid_Hasan_CV.pdf" class="btn" download style="margin-left:8px">Download CV ↓</a>
     </div>
     <div class="links reveal">
       <div class="mono" style="display:flex;justify-content:space-between"><span>All lines are open</span><span id="chCount">04 channels</span></div>
